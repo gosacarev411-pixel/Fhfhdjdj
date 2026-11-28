@@ -10,155 +10,190 @@
 :root{--bg:#0d0f1a;--card:#171a2b;--card2:#1f2338;--tx:#f3f4fa;--mut:#9097b3;--bd:#2a2f4a;--ac:#7c5cff;--ac2:#38bdf8;--ok:#34d399;--hot:#ff5c7a;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{background:var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 0 calc(30px + env(safe-area-inset-bottom,0px));padding-top:env(safe-area-inset-top,0px)}
-.hero{padding:22px 16px 16px;background:radial-gradient(120% 140% at 0% 0%,#3b2a8f 0%,#0d0f1a 70%)}
-.hero h1{margin:0;font-size:26px;letter-spacing:-.3px}
-.hero p{margin:6px 0 14px;color:#c4c9e6;font-size:14px}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0px) 0 calc(96px + env(safe-area-inset-bottom,0px))}
+button,input{font-family:inherit}
+.hero{padding:20px 16px 14px;background:radial-gradient(120% 140% at 0% 0%,#3b2a8f 0%,#0d0f1a 70%)}
+.hero h1{margin:0;font-size:25px}
+.hero p{margin:5px 0 12px;color:#c4c9e6;font-size:14px}
 .stats{display:flex;gap:8px}
-.st{flex:1;background:#ffffff14;border-radius:12px;padding:8px 6px;text-align:center;font-size:11px;color:#c4c9e6}
-.st b{display:block;font-size:15px;color:#fff}
+.st{flex:1;background:#ffffff14;border-radius:12px;padding:8px 4px;text-align:center;font-size:11px;color:#c4c9e6}
+.st b{display:block;font-size:14px;color:#fff}
 .search{margin:12px 14px 0;position:relative}
 .search input{width:100%;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:14px;padding:13px 14px 13px 40px;font-size:16px;outline:none}
-.search input:focus{border-color:var(--ac)}
-.search span{position:absolute;left:14px;top:12px;font-size:16px;opacity:.7}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;position:sticky;top:0;background:var(--bg);z-index:5;scrollbar-width:none}
+.search span{position:absolute;left:14px;top:12px;opacity:.7}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 8px;position:sticky;top:0;background:var(--bg);z-index:5;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 15px;border-radius:22px;font-size:14px;font-weight:500}
 .tab.on{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;color:#fff}
-.grid{display:grid;gap:10px;padding:2px 14px}
-.item{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px;position:relative;animation:up .25s ease both}
-@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.ico{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.sort{display:flex;gap:8px;padding:0 14px 8px;overflow-x:auto}
+.sort button{flex:none;border:0;background:var(--card2);color:var(--mut);padding:7px 12px;border-radius:14px;font-size:12.5px}
+.sort button.on{background:#ffffff22;color:#fff}
+.grid{display:grid;gap:10px;padding:4px 14px}
+.item{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px;display:flex;align-items:center;gap:11px;position:relative}
+.ico{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
 .inf{flex:1;min-width:0}
-.nm{font-weight:600;font-size:15px;line-height:1.25}
-.ds{color:var(--mut);font-size:12.5px;margin-top:2px}
-.pr{margin-top:5px;font-weight:700;font-size:16px}
-.pr s{color:var(--mut);font-weight:400;font-size:12.5px;margin-left:6px}
+.nm{font-weight:600;font-size:14.5px;line-height:1.25}
+.ds{color:var(--mut);font-size:12px;margin-top:2px}
+.pr{margin-top:4px;font-weight:700;font-size:15.5px}
 .tag{position:absolute;top:-7px;right:14px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:8px;color:#fff;background:var(--hot)}
 .tag.new{background:var(--ok);color:#06281c}
-.buy{border:0;background:var(--ac);color:#fff;padding:11px 16px;border-radius:13px;font-size:14px;font-weight:600}
+.buy{flex:none;border:0;background:var(--ac);color:#fff;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:600}
+.buy.in{background:#34d39922;color:var(--ok)}
 .buy:active{transform:scale(.96)}
-.empty{text-align:center;color:var(--mut);padding:40px 20px;font-size:14px}
+.empty{text-align:center;color:var(--mut);padding:36px 20px;font-size:14px}
+.calc{margin:4px 14px 10px;background:linear-gradient(135deg,#2b2160,#17243f);border:1px solid var(--bd);border-radius:20px;padding:16px}
+.calc h2{margin:0;font-size:18px}.calc .ds{margin:3px 0 12px}
+.calc input{width:100%;background:var(--bg);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:13px;font-size:20px;font-weight:700;outline:none}
+.chips{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.chips button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 13px;border-radius:14px;font-size:13px}
+.err{color:var(--hot);font-size:12.5px;min-height:16px}
+.big{width:100%;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;padding:14px;border-radius:14px;font-size:15.5px;font-weight:700}
 .info{margin:18px 14px 0;display:grid;gap:10px}
 .box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;font-size:13.5px;color:#c4c9e6;line-height:1.5}
 .box h3{margin:0 0 6px;font-size:15px;color:var(--tx)}
-.box summary{font-weight:600;color:var(--tx);cursor:pointer;padding:4px 0}
+.box summary{font-weight:600;color:var(--tx);padding:4px 0}
 .contact{display:block;text-align:center;text-decoration:none;color:#fff;background:var(--card2);border:1px solid var(--bd);border-radius:14px;padding:13px;font-weight:600;font-size:14px}
-.ov{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:20}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:15;display:none;align-items:center;justify-content:space-between;border:0;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));border-radius:18px;padding:15px 18px;font-size:15px;font-weight:700;width:calc(100% - 24px)}
+.bar.on{display:flex}
+.ov{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;z-index:30}
 .ov.on{display:flex}
-.sheet{width:100%;background:var(--card);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));animation:up .25s ease both}
+.sheet{width:100%;max-height:88vh;overflow-y:auto;background:var(--card);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
 .sheet h2{margin:0 0 4px;font-size:18px}
-.sheet .ds{margin-bottom:12px}
-.sheet input{width:100%;background:var(--bg);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:13px;font-size:16px;margin-bottom:12px;outline:none}
-.sheet input:focus{border-color:var(--ac)}
-.row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:12px}
-.go{width:100%;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;padding:15px;border-radius:14px;font-size:16px;font-weight:700}
-.cl{width:100%;border:0;background:none;color:var(--mut);padding:12px;font-size:14px}
+.spec{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.spec span{color:var(--mut)}
+.sheet input{width:100%;background:var(--bg);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:13px;font-size:16px;margin:10px 0;outline:none}
+.line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.line .inf{font-size:14px}
+.q{display:flex;align-items:center;gap:8px}
+.q button,.x{border:0;background:var(--card2);color:var(--tx);width:30px;height:30px;border-radius:9px;font-size:16px}
+.row{display:flex;justify-content:space-between;font-size:16px;margin:12px 0}
+.sec{width:100%;border:0;background:none;color:var(--mut);padding:12px;font-size:14px}
+.two{display:flex;gap:8px;margin-top:14px}.two .big{flex:1}.two .alt{background:var(--card2)}
 </style>
 </head>
 <body>
 <div class="hero">
 <h1>🎮 Игровой магазин</h1>
-<p>Аккаунты, валюта и донат. Выбери товар — и сразу в чат с продавцом</p>
+<p>Аккаунты, звёзды, гемы и донат. Собери корзину и оформи одним заказом</p>
 <div class="stats"><div class="st"><b>⚡ 5 мин</b>выдача</div><div class="st"><b>🛡 Гарантия</b>на аккаунты</div><div class="st"><b>💬 24/7</b>поддержка</div></div>
 </div>
-<div class="search"><span>🔎</span><input id="q" type="search" placeholder="Поиск товара" autocomplete="off"></div>
+<div class="search"><span>🔎</span><input id="q" type="search" placeholder="Поиск по всем товарам" autocomplete="off"></div>
 <div class="tabs" id="tabs"></div>
+<div id="top"></div>
 <div class="grid" id="list"></div>
 <div class="info">
-<div class="box"><h3>Как купить</h3>1. Выбери товар и нажми «Купить»<br>2. Укажи ник или ID в игре<br>3. Откроется чат с продавцом — договоритесь об оплате и получении</div>
-<div class="box"><details><summary>Сколько ждать выдачу?</summary>Обычно 5–15 минут после оплаты. Если продавец не в сети, напишите, и он ответит как только появится.</details></div>
+<div class="box"><h3>Как купить</h3>1. Добавь товары в корзину<br>2. Укажи ник или ID в игре<br>3. Нажми «Оформить заказ», откроется чат с продавцом для оплаты и выдачи</div>
+<div class="box"><details><summary>Сколько ждать выдачу?</summary>Обычно 5–15 минут после оплаты. Если продавца нет в сети, он ответит, как только появится.</details></div>
 <div class="box"><details><summary>Есть ли гарантия?</summary>На аккаунты действует гарантия: если данные не подошли, продавец поможет решить вопрос.</details></div>
-<div class="box"><details><summary>Какие способы оплаты?</summary>Способы оплаты уточняйте у продавца в чате.</details></div>
+<div class="box"><details><summary>Способы оплаты</summary>Уточняйте у продавца в чате.</details></div>
 <a class="contact" id="contact" href="#">💬 Написать продавцу</a>
 </div>
-<div class="ov" id="ov"><div class="sheet">
-<h2 id="sn"></h2><div class="ds" id="sd"></div>
-<input id="nick" placeholder="Ник или ID в игре (необязательно)" autocomplete="off">
-<div class="row"><span>К оплате</span><b id="sp"></b></div>
-<button class="go" id="go">Оформить заказ</button>
-<button class="cl" id="cl">Отмена</button>
-</div></div>
+<button class="bar" id="bar" onclick="cartSheet()"><span id="bc"></span><span id="bt"></span></button>
+<div class="ov" id="ov"><div class="sheet" id="sh"></div></div>
 <script>
-var SELLER = "torgakiivoluta";
-var CATS = [
- {id:"rb", name:"Roblox", ico:"🧱", items:[
-  {n:"Аккаунт Roblox — старт", d:"Свежий, почта в комплекте", p:150},
-  {n:"Аккаунт Roblox — 2018 года", d:"Старый, с вещами", p:900, tag:"ХИТ"},
-  {n:"Аккаунт Roblox — с Robux", d:"Баланс Robux на аккаунте", p:1500},
-  {n:"Аккаунт Roblox — донатный", d:"Много вещей и геймпассов", p:2500, old:3000, tag:"-17%"}]},
- {id:"pb", name:"PUBG UC", ico:"🔫", items:[
-  {n:"60 UC", d:"PUBG Mobile", p:90},
-  {n:"325 UC", d:"PUBG Mobile", p:450},
-  {n:"660 UC", d:"PUBG Mobile", p:900, tag:"ХИТ"},
-  {n:"1800 UC", d:"PUBG Mobile", p:2400, old:2700, tag:"-11%"},
-  {n:"3850 UC", d:"PUBG Mobile", p:4900},
-  {n:"8100 UC", d:"PUBG Mobile", p:9800, tag:"NEW"}]},
- {id:"az", name:"Arizona RP", ico:"🚗", items:[
-  {n:"Вирты 1 000 000", d:"GTA SA — Arizona RP", p:100},
-  {n:"Вирты 10 000 000", d:"GTA SA — Arizona RP", p:900, tag:"ХИТ"},
-  {n:"Вирты 50 000 000", d:"GTA SA — Arizona RP", p:4300},
-  {n:"Вирты 100 000 000", d:"GTA SA — Arizona RP", p:8500, old:9000, tag:"-6%"}]},
- {id:"br", name:"Black Russia", ico:"🏙️", items:[
-  {n:"Донат 1000 BC", d:"Black Russia", p:120},
-  {n:"Донат 5000 BC", d:"Black Russia", p:550, tag:"ХИТ"},
-  {n:"Донат 10000 BC", d:"Black Russia", p:1050},
-  {n:"Донат 25000 BC", d:"Black Russia", p:2500, tag:"NEW"}]}
-];
+var SELLER = "torgakiivoluta", STAR = 1.25, MINSTAR = 100;
+var CATS = [{id:"rb",name:"Roblox",ico:"🧱"},{id:"st",name:"Звёзды",ico:"⭐"},{id:"bs",name:"Brawl Stars",ico:"💎"},{id:"pb",name:"PUBG UC",ico:"🔫"},{id:"az",name:"Arizona RP",ico:"🚗"},{id:"br",name:"Black Russia",ico:"🏙️"}];
+var ITEMS = [{id:"stars",c:"st",n:"Telegram Stars",p:STAR,custom:1}];
+function rnd(i){ var x = Math.sin(i * 9301 + 49297) * 233280; return x - Math.floor(x); }
+for (var i = 1; i <= 50; i++) {
+  var y = 2016 + Math.floor(rnd(i) * 9), rx = [0,0,50,100,400,800,1700,4500][Math.floor(rnd(i+100) * 8)], it = 3 + Math.floor(rnd(i+200) * 60), fr = Math.floor(rnd(i+300) * 40);
+  var p = Math.round((120 + (2025 - y) * 45 + rx * 0.25 + it * 4) / 10) * 10;
+  var num = ("00" + i).slice(-3);
+  ITEMS.push({id:"rb" + i, c:"rb", u:1, y:y, n:"Аккаунт Roblox #" + num, d:y + " г. · " + rx + " R$ · " + it + " предм.", p:p,
+    tag: y <= 2017 ? "РЕДКИЙ" : (i > 45 ? "NEW" : (p > 800 ? "ТОП" : "")),
+    spec:[["Регистрация", y + " год"],["Баланс Robux", rx + " R$"],["Предметов в инвентаре", it],["Друзей", fr],["Почта", "в комплекте"],["Гарантия", "есть"]]});
+}
+[[30,75],[80,185],[170,380],[360,750],[950,1850],[2000,3700]].forEach(function(a){ ITEMS.push({id:"bs" + a[0], c:"bs", n:a[0] + " гемов", d:"Brawl Stars", p:a[1], tag:a[0] == 170 ? "ХИТ" : ""}); });
+[[60,90],[325,450],[660,900],[1800,2400],[3850,4900],[8100,9800]].forEach(function(a){ ITEMS.push({id:"pb" + a[0], c:"pb", n:a[0] + " UC", d:"PUBG Mobile", p:a[1], tag:a[0] == 660 ? "ХИТ" : ""}); });
+[[1,100],[10,900],[50,4300],[100,8500]].forEach(function(a){ ITEMS.push({id:"az" + a[0], c:"az", n:"Вирты " + a[0] + " 000 000", d:"GTA SA — Arizona RP", p:a[1], tag:a[0] == 10 ? "ХИТ" : ""}); });
+[[1000,120],[5000,550],[10000,1050],[25000,2500]].forEach(function(a){ ITEMS.push({id:"br" + a[0], c:"br", n:"Донат " + a[0] + " BC", d:"Black Russia", p:a[1], tag:a[0] == 5000 ? "ХИТ" : ""}); });
 var tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor("#0d0f1a"); tg.setBackgroundColor("#0d0f1a"); } catch(e){} }
 function hap(){ try { tg.HapticFeedback.impactOccurred("light"); } catch(e){} }
-var cur = "rb", sel = null;
+var cur = "rb", sortBy = "p", cart = {}, nickVal = "";
 function $(id){ return document.getElementById(id); }
-function money(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽"; }
+function money(n){ n = Math.round(n * 100) / 100; var s = (n % 1 ? n.toFixed(2) : String(n)).split("."); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, " "); return s.join(",") + " ₽"; }
+function get(id){ return ITEMS.filter(function(x){ return x.id === id; })[0]; }
+function ico(c){ return CATS.filter(function(x){ return x.id === c; })[0].ico; }
+function total(){ var t = 0; for (var k in cart) t += get(k).p * cart[k]; return t; }
+function count(){ var n = 0; for (var k in cart) n += get(k).u || get(k).custom ? 1 : cart[k]; return n; }
 function tabs(){
-  var t = $("tabs"); t.innerHTML = "";
-  CATS.forEach(function(c){
-    var b = document.createElement("button");
-    b.className = "tab" + (c.id === cur ? " on" : "");
-    b.textContent = c.ico + " " + c.name;
-    b.onclick = function(){ cur = c.id; $("q").value = ""; hap(); tabs(); list(); };
-    t.appendChild(b);
-  });
+  $("tabs").innerHTML = CATS.map(function(c){ return '<button class="tab' + (c.id === cur ? " on" : "") + '" onclick="setCat(\'' + c.id + '\')">' + c.ico + " " + c.name + "</button>"; }).join("");
 }
+function setCat(c){ cur = c; $("q").value = ""; hap(); tabs(); list(); window.scrollTo(0, 0); }
+function setSort(s){ sortBy = s; list(); }
 function list(){
-  var q = $("q").value.trim().toLowerCase(), l = $("list"), n = 0;
-  l.innerHTML = "";
-  CATS.forEach(function(cat){
-    if (!q && cat.id !== cur) return;
-    cat.items.forEach(function(it){
-      if (q && (cat.name + " " + it.n + " " + it.d).toLowerCase().indexOf(q) < 0) return;
-      n++;
-      var d = document.createElement("div"); d.className = "item";
-      d.innerHTML = '<div class="ico">' + cat.ico + '</div><div class="inf"><div class="nm"></div><div class="ds"></div><div class="pr"></div></div><button class="buy">Купить</button>';
-      d.querySelector(".nm").textContent = it.n;
-      d.querySelector(".ds").textContent = it.d;
-      var pr = d.querySelector(".pr"); pr.textContent = money(it.p);
-      if (it.old) { var s = document.createElement("s"); s.textContent = money(it.old); pr.appendChild(s); }
-      if (it.tag) { var g = document.createElement("div"); g.className = "tag" + (it.tag === "NEW" ? " new" : ""); g.textContent = it.tag; d.appendChild(g); }
-      d.querySelector(".buy").onclick = function(){ open_(cat, it); };
-      l.appendChild(d);
-    });
-  });
-  if (!n) l.innerHTML = '<div class="empty">Ничего не нашли. Напишите продавцу — возможно, товар есть в наличии.</div>';
+  var q = $("q").value.trim().toLowerCase(), top = "";
+  var arr = ITEMS.filter(function(i){ return !i.custom && (q ? (ico(i.c) + " " + i.n + " " + i.d).toLowerCase().indexOf(q) >= 0 : i.c === cur); });
+  if (!q && cur === "rb") {
+    arr.sort(function(a, b){ return sortBy === "pd" ? b.p - a.p : sortBy === "y" ? a.y - b.y : a.p - b.p; });
+    top = '<div class="sort">' + [["p","Дешевле"],["pd","Дороже"],["y","Старые"]].map(function(s){ return '<button class="' + (sortBy === s[0] ? "on" : "") + '" onclick="setSort(\'' + s[0] + '\')">' + s[1] + "</button>"; }).join("") + '<button style="background:none">Всего: ' + arr.length + "</button></div>";
+  }
+  if (!q && cur === "st") {
+    var v = $("sn") ? $("sn").value : MINSTAR;
+    top = '<div class="calc"><h2>⭐ Telegram Stars</h2><div class="ds">' + money(STAR) + ' за 1 звезду · минимум ' + MINSTAR + '</div><input id="sn" type="number" inputmode="numeric" min="100" step="1" value="' + (v || MINSTAR) + '" oninput="calc()"><div class="chips">' + [100,250,500,1000,5000].map(function(n){ return '<button onclick="setStars(' + n + ')">' + n + "</button>"; }).join("") + '</div><div class="err" id="se"></div><div class="row"><span>К оплате</span><b id="sp"></b></div><button class="big" onclick="addStars()">В корзину</button></div>';
+  }
+  $("top").innerHTML = top;
+  if (top && cur === "st") calc();
+  $("list").innerHTML = arr.map(function(i){
+    var n = cart[i.id], lab = !n ? "В корзину" : (i.u ? "✓ В корзине" : "✓ ×" + n);
+    return '<div class="item" onclick="det(\'' + i.id + '\')"><div class="ico">' + ico(i.c) + '</div><div class="inf"><div class="nm">' + i.n + '</div><div class="ds">' + i.d + '</div><div class="pr">' + money(i.p) + '</div></div><button class="buy' + (n ? " in" : "") + '" onclick="event.stopPropagation();tog(\'' + i.id + '\')">' + lab + "</button>" + (i.tag ? '<div class="tag' + (i.tag === "NEW" ? " new" : "") + '">' + i.tag + "</div>" : "") + "</div>";
+  }).join("") || '<div class="empty">Ничего не нашли. Напишите продавцу, возможно, товар есть в наличии.</div>';
+  bar();
 }
-function open_(cat, it){
-  sel = {cat: cat, it: it}; hap();
-  $("sn").textContent = it.n; $("sd").textContent = cat.name + " · " + it.d; $("sp").textContent = money(it.p);
-  $("ov").className = "ov on";
+function bar(){
+  var t = total(), b = $("bar");
+  b.className = "bar" + (t ? " on" : "");
+  $("bc").textContent = "🛒 Корзина · " + count();
+  $("bt").textContent = money(t);
 }
-function close_(){ $("ov").className = "ov"; }
+function tog(id){
+  var i = get(id); hap();
+  if (i.u) { if (cart[id]) delete cart[id]; else cart[id] = 1; } else cart[id] = (cart[id] || 0) + 1;
+  list();
+}
+function calc(){
+  var n = Math.floor(Number($("sn").value) || 0);
+  $("se").textContent = n < MINSTAR ? "Минимум " + MINSTAR + " звёзд" : "";
+  $("sp").textContent = money(n * STAR);
+}
+function setStars(n){ $("sn").value = n; calc(); hap(); }
+function addStars(){
+  var n = Math.floor(Number($("sn").value) || 0);
+  if (n < MINSTAR) { calc(); return; }
+  cart.stars = n; hap(); list(); cartSheet();
+}
+function sheet(h){ $("sh").innerHTML = h; $("ov").className = "ov on"; }
+function closeS(){ $("ov").className = "ov"; }
+function det(id){
+  var i = get(id), inC = !!cart[id];
+  sheet('<h2>' + i.n + '</h2><div class="ds">' + i.d + '</div>' + (i.spec ? i.spec.map(function(s){ return '<div class="spec"><span>' + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("") : "") +
+    '<div class="row"><span>Цена</span><b>' + money(i.p) + '</b></div><div class="two"><button class="big alt" onclick="tog(\'' + id + '\');det(\'' + id + '\')">' + (inC ? (i.u ? "Убрать" : "Ещё +1 (×" + cart[id] + ")") : "В корзину") + '</button><button class="big" onclick="buyNow(\'' + id + '\')">Купить сразу</button></div><button class="sec" onclick="closeS()">Закрыть</button>');
+}
+function buyNow(id){ if (!cart[id]) cart[id] = 1; list(); cartSheet(); }
+function qty(id, d){ var i = get(id); cart[id] = (cart[id] || 0) + d; if (cart[id] <= 0) delete cart[id]; hap(); list(); cartSheet(); }
+function del(id){ delete cart[id]; hap(); list(); cartSheet(); }
+function keepNick(){ var e = $("nick"); if (e) nickVal = e.value; }
+function cartSheet(){
+  keepNick();
+  var ids = Object.keys(cart);
+  if (!ids.length) { sheet('<h2>Корзина</h2><div class="empty">Корзина пуста. Добавь товары из каталога.</div><button class="big" onclick="closeS()">К товарам</button>'); return; }
+  sheet('<h2>Корзина</h2>' + ids.map(function(id){
+    var i = get(id), n = cart[id], ctl = (i.u || i.custom) ? "" : '<div class="q"><button onclick="qty(\'' + id + '\',-1)">−</button><b>' + n + '</b><button onclick="qty(\'' + id + '\',1)">+</button></div>';
+    return '<div class="line"><div class="inf" style="flex:1"><div class="nm">' + i.n + (i.custom ? " × " + n : "") + '</div><div class="ds">' + money(i.p * n) + "</div></div>" + ctl + '<button class="x" onclick="del(\'' + id + '\')">✕</button></div>';
+  }).join("") + '<input id="nick" oninput="keepNick()" value="' + nickVal.replace(/"/g, "") + '" placeholder="Ник/ID в игре или @username для звёзд" autocomplete="off"><div class="row"><span>Итого</span><b>' + money(total()) + '</b></div><button class="big" onclick="send()">Оформить заказ</button><button class="sec" onclick="clearCart()">Очистить корзину</button><button class="sec" onclick="closeS()">Продолжить покупки</button>');
+}
+function clearCart(){ cart = {}; list(); closeS(); }
 function send(){
-  if (!sel) return;
-  var cat = sel.cat, it = sel.it, nick = $("nick").value.trim(), user = "";
-  try { var u = tg.initDataUnsafe.user; if (u && u.username) user = " (@" + u.username + ")"; } catch(e){}
-  var text = "Здравствуйте! Хочу купить:\n" + cat.name + " — " + it.n + "\nЦена: " + it.p + " ₽" + (nick ? "\nНик/ID в игре: " + nick : "") + user;
+  keepNick();
+  var ids = Object.keys(cart); if (!ids.length) return;
+  var lines = ids.map(function(id){ var i = get(id), n = cart[id]; return "• " + i.n + (n > 1 || i.custom ? " ×" + n : "") + " — " + money(i.p * n); });
+  var user = ""; try { var u = tg.initDataUnsafe.user; if (u && u.username) user = " (@" + u.username + ")"; } catch(e){}
+  var text = "Здравствуйте! Хочу купить:\n" + lines.join("\n") + "\nИтого: " + money(total()) + (nickVal ? "\nНик/ID: " + nickVal : "") + user;
+  var order = JSON.stringify({cat:"Корзина", item:lines.join("; ") + (nickVal ? " | ник/ID: " + nickVal : ""), price:Math.round(total() * 100) / 100});
   var url = "https://t.me/" + SELLER + "?text=" + encodeURIComponent(text);
-  var order = JSON.stringify({cat: cat.name, item: it.n + (nick ? " | ник/ID: " + nick : ""), price: it.p});
-  hap(); close_();
-  try {
-    if (tg && tg.initData && tg.initDataUnsafe && !tg.initDataUnsafe.query_id && tg.sendData) { tg.sendData(order); return; }
-  } catch(e){}
+  hap(); closeS(); cart = {}; list();
+  try { if (tg && tg.initData && tg.initDataUnsafe && !tg.initDataUnsafe.query_id && tg.sendData) { tg.sendData(order); return; } } catch(e){}
   go(url);
 }
 function go(url){
@@ -166,9 +201,7 @@ function go(url){
   window.open(url, "_blank");
 }
 $("q").oninput = list;
-$("cl").onclick = close_;
-$("go").onclick = send;
-$("ov").onclick = function(e){ if (e.target === $("ov")) close_(); };
+$("ov").onclick = function(e){ if (e.target === $("ov")) closeS(); };
 $("contact").onclick = function(e){ e.preventDefault(); go("https://t.me/" + SELLER); };
 tabs(); list();
 </script>
