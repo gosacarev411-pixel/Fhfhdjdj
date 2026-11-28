@@ -3,98 +3,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Магазин: аккаунты и валюта</title>
+<meta name="theme-color" content="#0d0f1a">
+<title>Игровой магазин</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#f4f5f9;--card:#fff;--tx:#14161f;--mut:#6b7080;--ac:#6c5ce7;--ac2:#4f8cff;--bd:#e4e6ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10121a;--card:#1a1d29;--tx:#f1f2f7;--mut:#9aa0b4;--bd:#2a2e3d}}
-:root[data-theme="dark"]{--bg:#10121a;--card:#1a1d29;--tx:#f1f2f7;--mut:#9aa0b4;--bd:#2a2e3d}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 14px 90px}
-h1{font-size:22px;margin:4px 0 2px}
-.sub{color:var(--mut);font-size:14px;margin-bottom:14px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
-.tab{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 14px;border-radius:20px;font-size:14px;cursor:pointer}
-.tab.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
-.grid{display:grid;gap:10px;margin-top:6px}
-.item{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px}
-.ico{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+:root{--bg:#0d0f1a;--card:#171a2b;--card2:#1f2338;--tx:#f3f4fa;--mut:#9097b3;--bd:#2a2f4a;--ac:#7c5cff;--ac2:#38bdf8;--ok:#34d399;--hot:#ff5c7a;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 0 calc(30px + env(safe-area-inset-bottom,0px));padding-top:env(safe-area-inset-top,0px)}
+.hero{padding:22px 16px 16px;background:radial-gradient(120% 140% at 0% 0%,#3b2a8f 0%,#0d0f1a 70%)}
+.hero h1{margin:0;font-size:26px;letter-spacing:-.3px}
+.hero p{margin:6px 0 14px;color:#c4c9e6;font-size:14px}
+.stats{display:flex;gap:8px}
+.st{flex:1;background:#ffffff14;border-radius:12px;padding:8px 6px;text-align:center;font-size:11px;color:#c4c9e6}
+.st b{display:block;font-size:15px;color:#fff}
+.search{margin:12px 14px 0;position:relative}
+.search input{width:100%;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:14px;padding:13px 14px 13px 40px;font-size:16px;outline:none}
+.search input:focus{border-color:var(--ac)}
+.search span{position:absolute;left:14px;top:12px;font-size:16px;opacity:.7}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;position:sticky;top:0;background:var(--bg);z-index:5;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 15px;border-radius:22px;font-size:14px;font-weight:500}
+.tab.on{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;color:#fff}
+.grid{display:grid;gap:10px;padding:2px 14px}
+.item{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px;position:relative;animation:up .25s ease both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ico{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
 .inf{flex:1;min-width:0}
-.nm{font-weight:600;font-size:15px}
-.ds{color:var(--mut);font-size:13px;margin-top:2px}
-.pr{font-weight:700;font-size:15px;margin-top:4px}
-.buy{border:0;background:var(--ac);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer}
-.buy:active{opacity:.8}
+.nm{font-weight:600;font-size:15px;line-height:1.25}
+.ds{color:var(--mut);font-size:12.5px;margin-top:2px}
+.pr{margin-top:5px;font-weight:700;font-size:16px}
+.pr s{color:var(--mut);font-weight:400;font-size:12.5px;margin-left:6px}
+.tag{position:absolute;top:-7px;right:14px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:8px;color:#fff;background:var(--hot)}
+.tag.new{background:var(--ok);color:#06281c}
+.buy{border:0;background:var(--ac);color:#fff;padding:11px 16px;border-radius:13px;font-size:14px;font-weight:600}
+.buy:active{transform:scale(.96)}
+.empty{text-align:center;color:var(--mut);padding:40px 20px;font-size:14px}
+.info{margin:18px 14px 0;display:grid;gap:10px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;font-size:13.5px;color:#c4c9e6;line-height:1.5}
+.box h3{margin:0 0 6px;font-size:15px;color:var(--tx)}
+.box summary{font-weight:600;color:var(--tx);cursor:pointer;padding:4px 0}
+.contact{display:block;text-align:center;text-decoration:none;color:#fff;background:var(--card2);border:1px solid var(--bd);border-radius:14px;padding:13px;font-weight:600;font-size:14px}
+.ov{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:20}
+.ov.on{display:flex}
+.sheet{width:100%;background:var(--card);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));animation:up .25s ease both}
+.sheet h2{margin:0 0 4px;font-size:18px}
+.sheet .ds{margin-bottom:12px}
+.sheet input{width:100%;background:var(--bg);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:13px;font-size:16px;margin-bottom:12px;outline:none}
+.sheet input:focus{border-color:var(--ac)}
+.row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:12px}
+.go{width:100%;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;padding:15px;border-radius:14px;font-size:16px;font-weight:700}
+.cl{width:100%;border:0;background:none;color:var(--mut);padding:12px;font-size:14px}
 </style>
 </head>
 <body>
+<div class="hero">
 <h1>🎮 Игровой магазин</h1>
-<div class="sub">Выберите товар и нажмите «Купить» — откроется чат с продавцом</div>
+<p>Аккаунты, валюта и донат. Выбери товар — и сразу в чат с продавцом</p>
+<div class="stats"><div class="st"><b>⚡ 5 мин</b>выдача</div><div class="st"><b>🛡 Гарантия</b>на аккаунты</div><div class="st"><b>💬 24/7</b>поддержка</div></div>
+</div>
+<div class="search"><span>🔎</span><input id="q" type="search" placeholder="Поиск товара" autocomplete="off"></div>
 <div class="tabs" id="tabs"></div>
 <div class="grid" id="list"></div>
+<div class="info">
+<div class="box"><h3>Как купить</h3>1. Выбери товар и нажми «Купить»<br>2. Укажи ник или ID в игре<br>3. Откроется чат с продавцом — договоритесь об оплате и получении</div>
+<div class="box"><details><summary>Сколько ждать выдачу?</summary>Обычно 5–15 минут после оплаты. Если продавец не в сети, напишите, и он ответит как только появится.</details></div>
+<div class="box"><details><summary>Есть ли гарантия?</summary>На аккаунты действует гарантия: если данные не подошли, продавец поможет решить вопрос.</details></div>
+<div class="box"><details><summary>Какие способы оплаты?</summary>Способы оплаты уточняйте у продавца в чате.</details></div>
+<a class="contact" id="contact" href="#">💬 Написать продавцу</a>
+</div>
+<div class="ov" id="ov"><div class="sheet">
+<h2 id="sn"></h2><div class="ds" id="sd"></div>
+<input id="nick" placeholder="Ник или ID в игре (необязательно)" autocomplete="off">
+<div class="row"><span>К оплате</span><b id="sp"></b></div>
+<button class="go" id="go">Оформить заказ</button>
+<button class="cl" id="cl">Отмена</button>
+</div></div>
 <script>
 var SELLER = "torgakiivoluta";
 var CATS = [
  {id:"rb", name:"Roblox", ico:"🧱", items:[
   {n:"Аккаунт Roblox — старт", d:"Свежий, почта в комплекте", p:150},
-  {n:"Аккаунт Roblox — 2018 года", d:"Старый, с вещами", p:900},
-  {n:"Аккаунт Roblox — с Robux", d:"Баланс Robux на аккаунте", p:1500}]},
+  {n:"Аккаунт Roblox — 2018 года", d:"Старый, с вещами", p:900, tag:"ХИТ"},
+  {n:"Аккаунт Roblox — с Robux", d:"Баланс Robux на аккаунте", p:1500},
+  {n:"Аккаунт Roblox — донатный", d:"Много вещей и геймпассов", p:2500, old:3000, tag:"-17%"}]},
  {id:"pb", name:"PUBG UC", ico:"🔫", items:[
   {n:"60 UC", d:"PUBG Mobile", p:90},
   {n:"325 UC", d:"PUBG Mobile", p:450},
-  {n:"660 UC", d:"PUBG Mobile", p:900},
-  {n:"1800 UC", d:"PUBG Mobile", p:2400}]},
+  {n:"660 UC", d:"PUBG Mobile", p:900, tag:"ХИТ"},
+  {n:"1800 UC", d:"PUBG Mobile", p:2400, old:2700, tag:"-11%"},
+  {n:"3850 UC", d:"PUBG Mobile", p:4900},
+  {n:"8100 UC", d:"PUBG Mobile", p:9800, tag:"NEW"}]},
  {id:"az", name:"Arizona RP", ico:"🚗", items:[
   {n:"Вирты 1 000 000", d:"GTA SA — Arizona RP", p:100},
-  {n:"Вирты 10 000 000", d:"GTA SA — Arizona RP", p:900},
-  {n:"Вирты 100 000 000", d:"GTA SA — Arizona RP", p:8500}]},
+  {n:"Вирты 10 000 000", d:"GTA SA — Arizona RP", p:900, tag:"ХИТ"},
+  {n:"Вирты 50 000 000", d:"GTA SA — Arizona RP", p:4300},
+  {n:"Вирты 100 000 000", d:"GTA SA — Arizona RP", p:8500, old:9000, tag:"-6%"}]},
  {id:"br", name:"Black Russia", ico:"🏙️", items:[
   {n:"Донат 1000 BC", d:"Black Russia", p:120},
-  {n:"Донат 5000 BC", d:"Black Russia", p:550},
-  {n:"Донат 10000 BC", d:"Black Russia", p:1050}]}
+  {n:"Донат 5000 BC", d:"Black Russia", p:550, tag:"ХИТ"},
+  {n:"Донат 10000 BC", d:"Black Russia", p:1050},
+  {n:"Донат 25000 BC", d:"Black Russia", p:2500, tag:"NEW"}]}
 ];
 var tg = window.Telegram && window.Telegram.WebApp;
-if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
-var cur = "rb";
-function render(){
-  var t = document.getElementById("tabs");
-  t.innerHTML = "";
+if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor("#0d0f1a"); tg.setBackgroundColor("#0d0f1a"); } catch(e){} }
+function hap(){ try { tg.HapticFeedback.impactOccurred("light"); } catch(e){} }
+var cur = "rb", sel = null;
+function $(id){ return document.getElementById(id); }
+function money(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽"; }
+function tabs(){
+  var t = $("tabs"); t.innerHTML = "";
   CATS.forEach(function(c){
     var b = document.createElement("button");
     b.className = "tab" + (c.id === cur ? " on" : "");
     b.textContent = c.ico + " " + c.name;
-    b.onclick = function(){ cur = c.id; render(); };
+    b.onclick = function(){ cur = c.id; $("q").value = ""; hap(); tabs(); list(); };
     t.appendChild(b);
   });
-  var cat = CATS.filter(function(c){return c.id === cur;})[0];
-  var l = document.getElementById("list");
-  l.innerHTML = "";
-  cat.items.forEach(function(it){
-    var d = document.createElement("div");
-    d.className = "item";
-    d.innerHTML = '<div class="ico">' + cat.ico + '</div><div class="inf"><div class="nm"></div><div class="ds"></div><div class="pr"></div></div><button class="buy">Купить</button>';
-    d.querySelector(".nm").textContent = it.n;
-    d.querySelector(".ds").textContent = it.d;
-    d.querySelector(".pr").textContent = it.p + " ₽";
-    d.querySelector(".buy").onclick = function(){ buy(cat, it); };
-    l.appendChild(d);
-  });
 }
-function buy(cat, it){
-  var user = "";
+function list(){
+  var q = $("q").value.trim().toLowerCase(), l = $("list"), n = 0;
+  l.innerHTML = "";
+  CATS.forEach(function(cat){
+    if (!q && cat.id !== cur) return;
+    cat.items.forEach(function(it){
+      if (q && (cat.name + " " + it.n + " " + it.d).toLowerCase().indexOf(q) < 0) return;
+      n++;
+      var d = document.createElement("div"); d.className = "item";
+      d.innerHTML = '<div class="ico">' + cat.ico + '</div><div class="inf"><div class="nm"></div><div class="ds"></div><div class="pr"></div></div><button class="buy">Купить</button>';
+      d.querySelector(".nm").textContent = it.n;
+      d.querySelector(".ds").textContent = it.d;
+      var pr = d.querySelector(".pr"); pr.textContent = money(it.p);
+      if (it.old) { var s = document.createElement("s"); s.textContent = money(it.old); pr.appendChild(s); }
+      if (it.tag) { var g = document.createElement("div"); g.className = "tag" + (it.tag === "NEW" ? " new" : ""); g.textContent = it.tag; d.appendChild(g); }
+      d.querySelector(".buy").onclick = function(){ open_(cat, it); };
+      l.appendChild(d);
+    });
+  });
+  if (!n) l.innerHTML = '<div class="empty">Ничего не нашли. Напишите продавцу — возможно, товар есть в наличии.</div>';
+}
+function open_(cat, it){
+  sel = {cat: cat, it: it}; hap();
+  $("sn").textContent = it.n; $("sd").textContent = cat.name + " · " + it.d; $("sp").textContent = money(it.p);
+  $("ov").className = "ov on";
+}
+function close_(){ $("ov").className = "ov"; }
+function send(){
+  if (!sel) return;
+  var cat = sel.cat, it = sel.it, nick = $("nick").value.trim(), user = "";
   try { var u = tg.initDataUnsafe.user; if (u && u.username) user = " (@" + u.username + ")"; } catch(e){}
-  var text = "Здравствуйте! Хочу купить:\n" + cat.name + " — " + it.n + "\nЦена: " + it.p + " ₽" + user;
+  var text = "Здравствуйте! Хочу купить:\n" + cat.name + " — " + it.n + "\nЦена: " + it.p + " ₽" + (nick ? "\nНик/ID в игре: " + nick : "") + user;
   var url = "https://t.me/" + SELLER + "?text=" + encodeURIComponent(text);
-  var order = JSON.stringify({cat: cat.name, item: it.n, price: it.p});
+  var order = JSON.stringify({cat: cat.name, item: it.n + (nick ? " | ник/ID: " + nick : ""), price: it.p});
+  hap(); close_();
   try {
     if (tg && tg.initData && tg.initDataUnsafe && !tg.initDataUnsafe.query_id && tg.sendData) { tg.sendData(order); return; }
   } catch(e){}
-  try {
-    if (tg && tg.openTelegramLink) { tg.openTelegramLink(url); }
-    else { window.open(url, "_blank"); }
-  } catch(e){ window.open(url, "_blank"); }
+  go(url);
 }
-render();
+function go(url){
+  try { if (tg && tg.openTelegramLink) { tg.openTelegramLink(url); return; } } catch(e){}
+  window.open(url, "_blank");
+}
+$("q").oninput = list;
+$("cl").onclick = close_;
+$("go").onclick = send;
+$("ov").onclick = function(e){ if (e.target === $("ov")) close_(); };
+$("contact").onclick = function(e){ e.preventDefault(); go("https://t.me/" + SELLER); };
+tabs(); list();
 </script>
 </body>
 </html>
