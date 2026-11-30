@@ -91,15 +91,32 @@ svg{display:block}
 .wheel{font-size:64px;font-weight:800;text-align:center;margin:16px 0;background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .cf{position:fixed;top:-20px;z-index:60;font-size:22px;pointer-events:none;animation:fall 2.2s linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+.view{display:none}.view.on{display:block}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:#0d1020f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.nav button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--mut);font-size:11px;padding:6px 0}
+.nav button.on{color:#fff}.nav button.on svg{color:var(--ac)}
+.badge{position:absolute;top:0;left:54%;min-width:18px;height:18px;border-radius:9px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-style:normal;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 5px}
+.ban{width:100%;margin-top:8px;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;padding:11px;border-radius:14px;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.pg{padding:18px 14px}.pg h1{margin:0 0 14px;font-size:26px}
+.card1{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:12px}
+.card1 h3{margin:0 0 6px;font-size:17px}.card1 p{margin:0 0 12px;color:#c9cde6;font-size:13.5px;line-height:1.5}
+.vid{background:linear-gradient(135deg,#2a1740,#18284f)}
+.tier{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.tier span{color:#fff;font-weight:600;white-space:nowrap}.tier b{text-align:right;color:var(--tl)}
+.vid .big{margin-top:14px}
+.av{width:84px;height:84px;border-radius:50%;margin:0 auto 10px;overflow:hidden;background:linear-gradient(135deg,var(--ac),var(--ac2));display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800}
+.av img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
 <div id="splash"><div class="lg">Games<i>/</i>Shop</div><div class="ld"><b></b></div><small>Загрузка…</small></div>
+<div id="v-s" class="view on">
 <div class="hero">
 <h1>Games<i>/</i>Shop</h1>
 <p>Аккаунты, звёзды, гемы и донат. Собери корзину и оформи одним заказом</p>
 <div class="stats"><div class="st"><span data-ic="zap" data-s="20"></span><b>5 минут</b>выдача</div><div class="st"><span data-ic="shield" data-s="20"></span><b>Гарантия</b>на аккаунты</div><div class="st"><span data-ic="chat" data-s="20"></span><b>24/7</b>поддержка</div></div>
 <button class="gift" onclick="bonus()"><span data-ic="gift" data-s="20"></span>Бонус дня: крути скидку!</button>
+<button class="ban" onclick="show('b')"><span data-ic="video" data-s="18"></span>Видео-акция: награды до 5 000 ₽</button>
 </div>
 <div class="search"><span data-ic="search" data-s="18"></span><input id="q" type="search" placeholder="Поиск по всем товарам" autocomplete="off"></div>
 <div class="tabs" id="tabs"></div>
@@ -112,7 +129,15 @@ svg{display:block}
 <div class="box"><details><summary>Способы оплаты</summary>Уточняйте у продавца в чате.</details></div>
 <a class="contact" id="contact" href="#"><span data-ic="chat" data-s="18"></span>Написать продавцу</a>
 </div>
-<button class="bar" id="bar" onclick="cartSheet()"><span id="bc"></span><span id="bt"></span></button>
+</div>
+<div id="v-b" class="view"></div>
+<div id="v-p" class="view"></div>
+<nav class="nav" id="nav">
+<button data-v="s" class="on" onclick="show('s')"><span data-ic="home" data-s="22"></span>Магазин</button>
+<button data-v="b" onclick="show('b')"><span data-ic="gift" data-s="22"></span>Бонусы</button>
+<button data-v="p" onclick="show('p')"><span data-ic="user" data-s="22"></span>Профиль</button>
+<button onclick="cartSheet()"><span data-ic="cart" data-s="22"></span><i class="badge" id="cb"></i>Корзина</button>
+</nav>
 <div class="ov" id="ov"><div class="sheet" id="sh"></div></div>
 <script>
 var SELLER = "shopgazyet", STAR = 1.25, MINSTAR = 100, MAXSTAR = 100000;
@@ -135,6 +160,9 @@ var IC = {
  plus:'<path d="M5 12h14M12 5v14"/>',
  minus:'<path d="M5 12h14"/>',
  send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+ home:'<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ video:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4Z"/>',
  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>'
 };
 function ic(n, s){ s = s || 22; return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + IC[n] + "</svg>"; }
@@ -209,11 +237,10 @@ function list(){
   bar();
 }
 function bar(){
-  var t = total();
-  $("bar").className = "bar" + (t ? " on" : "");
-  $("bc").innerHTML = ic("cart", 20) + "Корзина · " + count();
-  $("bt").textContent = money(t);
+  var n = count(), b = $("cb");
+  b.textContent = n; b.style.display = n ? "flex" : "none";
   save();
+  if ($("v-p").className.indexOf("on") >= 0) renderP();
 }
 function tog(id){
   var i = get(id); hap();
@@ -307,9 +334,36 @@ function spin(){
     clearInterval(t); spinning = false;
     disc = opts[Math.floor(Math.random() * opts.length)];
     try { localStorage.setItem("gs_disc", JSON.stringify({d:today(), p:disc})); } catch(e){}
-    list(); boom(); bonus();
+    list(); renderB(); renderP(); boom(); bonus();
   }, 1400);
 }
+var TIERS = [["500–1 000", "100 звёзд Telegram"], ["5 000–10 000", "NFT или Telegram Premium на 2 года (на выбор)"], ["15 000 и больше", "5 000 ₽"]];
+function renderB(){
+  $("v-b").innerHTML = '<div class="pg"><h1>Бонусы</h1>' +
+    '<div class="card1"><h3>Бонус дня</h3><p>' + (disc ? "Твоя скидка сегодня: −" + disc + "%" : "Крути и получи скидку 3–15% на сегодняшний заказ") + '</p><button class="big" onclick="bonus()">' + ic("gift", 18) + (disc ? "Посмотреть" : "Крутить") + '</button></div>' +
+    '<div class="card1 vid"><h3>Видео-акция</h3><p>Сними видео про Games/Shop в Instagram или TikTok. Набрал просмотры, получи награду:</p>' +
+    TIERS.map(function(t){ return '<div class="tier"><span>' + t[0] + '</span><b>' + t[1] + "</b></div>"; }).join("") +
+    '<button class="big" onclick="sendVideo()">' + ic("video", 18) + 'Отправить видео</button><div class="note" style="margin:10px 0 0">Ссылку на видео отправь продавцу в чат. Награду и условия подтверждает продавец.</div></div></div>';
+}
+function renderP(){
+  var u = {}; try { u = tg.initDataUnsafe.user || {}; } catch(e){}
+  var raw = ((u.first_name || "") + " " + (u.last_name || "")).trim() || "Гость";
+  var av = u.photo_url ? '<img src="' + esc(u.photo_url) + '" alt="">' : "<span>" + esc(raw.charAt(0).toUpperCase()) + "</span>";
+  $("v-p").innerHTML = '<div class="pg"><div class="av">' + av + '</div><h1 style="text-align:center;margin:0">' + esc(raw) + "</h1>" +
+    '<div class="note" style="text-align:center;margin:4px 0 16px">' + (u.username ? "@" + esc(u.username) : "Покупатель Games/Shop") + "</div>" +
+    '<div class="card1"><div class="spec"><span>Товаров в корзине</span><b>' + count() + '</b></div><div class="spec" style="border:0"><span>Скидка сегодня</span><b>' + (disc ? "−" + disc + "%" : "нет") + "</b></div></div>" +
+    '<div class="card1 vid"><h3>Видео-акция</h3><p>Набери просмотры в Instagram или TikTok и получи награду: до 5 000 ₽.</p><button class="big" onclick="show(\'b\')">Подробнее</button></div>' +
+    '<button class="big" style="background:var(--card2)" onclick="go(\'https://t.me/\' + SELLER)">' + ic("chat", 18) + "Написать продавцу</button></div>";
+}
+function show(v){
+  hap();
+  ["s", "b", "p"].forEach(function(k){ $("v-" + k).className = "view" + (k === v ? " on" : ""); });
+  document.querySelectorAll("#nav [data-v]").forEach(function(b){ b.className = b.getAttribute("data-v") === v ? "on" : ""; });
+  if (v === "b") renderB();
+  if (v === "p") renderP();
+  window.scrollTo(0, 0);
+}
+function sendVideo(){ go("https://t.me/" + SELLER + "?text=" + encodeURIComponent("Здравствуйте! Хочу участвовать в видео-акции. Ссылка на видео: ")); }
 document.querySelectorAll("[data-ic]").forEach(function(e){ e.innerHTML = ic(e.getAttribute("data-ic"), Number(e.getAttribute("data-s")) || 22); });
 $("q").oninput = list;
 $("ov").onclick = function(e){ if (e.target === $("ov")) closeS(); };
