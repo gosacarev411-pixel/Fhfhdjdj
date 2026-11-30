@@ -28,6 +28,8 @@ svg{display:block}
 .st{flex:1;background:#ffffff12;border:1px solid #ffffff14;border-radius:14px;padding:9px 4px;text-align:center;font-size:11px;color:#c9cde6}
 .st span{display:flex;justify-content:center;color:var(--tl);margin-bottom:3px}
 .st b{display:block;font-size:13px;color:#fff}
+.gift{width:100%;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px dashed #ffffff55;background:#ffffff14;color:#fff;padding:12px;border-radius:14px;font-size:14px;font-weight:700;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.02);background:#ffffff22}}
 .search{margin:14px 14px 0;position:relative}
 .search input{width:100%;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:14px;padding:13px 14px 13px 42px;font-size:16px;outline:none}
 .search input:focus{border-color:var(--ac)}
@@ -59,6 +61,7 @@ svg{display:block}
 .chips button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 13px;border-radius:14px;font-size:13px}
 .err{color:#ff6b86;font-size:12.5px;min-height:16px}
 .big{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;padding:14px;border-radius:14px;font-size:15.5px;font-weight:700}
+.big:disabled{opacity:.6}
 .info{margin:18px 14px 0;display:grid;gap:10px}
 .box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;font-size:13.5px;color:#c9cde6;line-height:1.5}
 .box h3{margin:0 0 6px;font-size:15px;color:var(--tx)}
@@ -79,11 +82,15 @@ svg{display:block}
 .q{display:flex;align-items:center;gap:8px}
 .q button,.x{border:0;background:var(--card2);color:var(--tx);width:30px;height:30px;border-radius:9px;font-size:16px;display:flex;align-items:center;justify-content:center}
 .row{display:flex;justify-content:space-between;font-size:16px;margin:12px 0}
+.row.dc{color:var(--tl);font-size:14px}
 .sec{width:100%;border:0;background:none;color:var(--mut);padding:12px;font-size:14px}
 .two{display:flex;gap:8px;margin-top:14px}.two .big{flex:1}.two .alt{background:var(--card2)}
 .ok{width:60px;height:60px;border-radius:50%;background:#19e3b122;color:var(--tl);display:flex;align-items:center;justify-content:center;margin:4px auto 10px}
 .ord{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;font-size:13px;white-space:pre-wrap;color:#c9cde6;margin:10px 0;line-height:1.5}
 .note{font-size:12.5px;color:var(--mut);margin-bottom:10px}
+.wheel{font-size:64px;font-weight:800;text-align:center;margin:16px 0;background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cf{position:fixed;top:-20px;z-index:60;font-size:22px;pointer-events:none;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
 </style>
 </head>
 <body>
@@ -92,6 +99,7 @@ svg{display:block}
 <h1>Games<i>/</i>Shop</h1>
 <p>Аккаунты, звёзды, гемы и донат. Собери корзину и оформи одним заказом</p>
 <div class="stats"><div class="st"><span data-ic="zap" data-s="20"></span><b>5 минут</b>выдача</div><div class="st"><span data-ic="shield" data-s="20"></span><b>Гарантия</b>на аккаунты</div><div class="st"><span data-ic="chat" data-s="20"></span><b>24/7</b>поддержка</div></div>
+<button class="gift" onclick="bonus()"><span data-ic="gift" data-s="20"></span>Бонус дня: крути скидку!</button>
 </div>
 <div class="search"><span data-ic="search" data-s="18"></span><input id="q" type="search" placeholder="Поиск по всем товарам" autocomplete="off"></div>
 <div class="tabs" id="tabs"></div>
@@ -107,7 +115,7 @@ svg{display:block}
 <button class="bar" id="bar" onclick="cartSheet()"><span id="bc"></span><span id="bt"></span></button>
 <div class="ov" id="ov"><div class="sheet" id="sh"></div></div>
 <script>
-var SELLER = "torgakiivoluta", STAR = 1.25, MINSTAR = 100;
+var SELLER = "shopgazyet", STAR = 1.25, MINSTAR = 100, MAXSTAR = 100000;
 var USE_BOT = false;
 var IC = {
  box:'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
@@ -126,7 +134,8 @@ var IC = {
  copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
  plus:'<path d="M5 12h14M12 5v14"/>',
  minus:'<path d="M5 12h14"/>',
- send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>'
+ send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+ gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>'
 };
 function ic(n, s){ s = s || 22; return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + IC[n] + "</svg>"; }
 var CATS = [
@@ -153,14 +162,28 @@ for (var i = 1; i <= 50; i++) {
 var tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor("#090b14"); tg.setBackgroundColor("#090b14"); } catch(e){} }
 function hap(){ try { tg.HapticFeedback.impactOccurred("light"); } catch(e){} }
-var cur = "rb", sortBy = "p", cart = {}, nickVal = "", lastText = "", lastUrl = "";
+var cur = "rb", sortBy = "p", cart = {}, nickVal = "", lastText = "", lastUrl = "", disc = 0, spinning = false;
 function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function money(n){ n = Math.round(n * 100) / 100; var s = (n % 1 ? n.toFixed(2) : String(n)).split("."); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, " "); return s.join(",") + " ₽"; }
 function get(id){ return ITEMS.filter(function(x){ return x.id === id; })[0]; }
 function cat(c){ return CATS.filter(function(x){ return x.id === c; })[0]; }
 function tile(c, s){ var k = cat(c); return '<div class="ico" style="background:linear-gradient(135deg,' + k.g + ')">' + ic(k.ic, s || 24) + "</div>"; }
-function total(){ var t = 0; for (var k in cart) t += get(k).p * cart[k]; return t; }
+function sub(){ var t = 0; for (var k in cart) t += get(k).p * cart[k]; return t; }
+function total(){ return Math.round(sub() * (100 - disc)) / 100; }
 function count(){ var n = 0; for (var k in cart) n += (get(k).u || get(k).custom) ? 1 : cart[k]; return n; }
+/* сохранение корзины и скидки на телефоне */
+function today(){ return new Date().toISOString().slice(0, 10); }
+function save(){ try { localStorage.setItem("gs_cart", JSON.stringify(cart)); localStorage.setItem("gs_nick", nickVal); } catch(e){} }
+function load(){
+  try {
+    var c = JSON.parse(localStorage.getItem("gs_cart") || "{}"), ok = {};
+    for (var k in c) { var it = get(k), n = Math.floor(Number(c[k])); if (it && n > 0 && n <= MAXSTAR) ok[k] = it.u ? 1 : n; }
+    cart = ok; nickVal = String(localStorage.getItem("gs_nick") || "").slice(0, 60);
+    var d = JSON.parse(localStorage.getItem("gs_disc") || "null");
+    if (d && d.d === today() && d.p > 0 && d.p <= 50) disc = d.p;
+  } catch(e){}
+}
 function tabs(){
   $("tabs").innerHTML = CATS.map(function(c){ return '<button class="tab' + (c.id === cur ? " on" : "") + '" onclick="setCat(\'' + c.id + '\')">' + ic(c.ic, 16) + c.name + "</button>"; }).join("");
 }
@@ -175,7 +198,7 @@ function list(){
   }
   if (!q && cur === "st") {
     var v = $("sn") ? $("sn").value : MINSTAR;
-    top = '<div class="calc"><h2><span>' + ic("star", 22) + '</span>Telegram Stars</h2><div class="ds">' + money(STAR) + ' за 1 звезду · минимум ' + MINSTAR + '</div><input id="sn" type="number" inputmode="numeric" min="100" step="1" value="' + (v || MINSTAR) + '" oninput="calc()"><div class="chips">' + [100,250,500,1000,5000].map(function(n){ return '<button onclick="setStars(' + n + ')">' + n + "</button>"; }).join("") + '</div><div class="err" id="se"></div><div class="row"><span>К оплате</span><b id="sp"></b></div><button class="big" onclick="addStars()">' + ic("cart", 18) + "В корзину</button></div>";
+    top = '<div class="calc"><h2><span>' + ic("star", 22) + '</span>Telegram Stars</h2><div class="ds">' + money(STAR) + ' за 1 звезду · минимум ' + MINSTAR + '</div><input id="sn" type="number" inputmode="numeric" min="100" max="' + MAXSTAR + '" step="1" value="' + esc(v || MINSTAR) + '" oninput="calc()"><div class="chips">' + [100,250,500,1000,5000].map(function(n){ return '<button onclick="setStars(' + n + ')">' + n + "</button>"; }).join("") + '</div><div class="err" id="se"></div><div class="row"><span>К оплате</span><b id="sp"></b></div><button class="big" onclick="addStars()">' + ic("cart", 18) + "В корзину</button></div>";
   }
   $("top").innerHTML = top;
   if (top && cur === "st") calc();
@@ -190,21 +213,24 @@ function bar(){
   $("bar").className = "bar" + (t ? " on" : "");
   $("bc").innerHTML = ic("cart", 20) + "Корзина · " + count();
   $("bt").textContent = money(t);
+  save();
 }
 function tog(id){
   var i = get(id); hap();
   if (i.u) { if (cart[id]) delete cart[id]; else cart[id] = 1; } else cart[id] = (cart[id] || 0) + 1;
   list();
 }
+function starsVal(){ return Math.floor(Number($("sn").value) || 0); }
 function calc(){
-  var n = Math.floor(Number($("sn").value) || 0);
-  $("se").textContent = n < MINSTAR ? "Минимум " + MINSTAR + " звёзд" : "";
-  $("sp").textContent = money(n * STAR);
+  if (!$("sn")) return;
+  var n = starsVal();
+  $("se").textContent = n < MINSTAR ? "Минимум " + MINSTAR + " звёзд" : (n > MAXSTAR ? "Максимум " + MAXSTAR + " звёзд" : "");
+  $("sp").textContent = money(Math.max(0, Math.min(n, MAXSTAR)) * STAR);
 }
 function setStars(n){ $("sn").value = n; calc(); hap(); }
 function addStars(){
-  var n = Math.floor(Number($("sn").value) || 0);
-  if (n < MINSTAR) { calc(); return; }
+  var n = starsVal();
+  if (n < MINSTAR || n > MAXSTAR) { calc(); return; }
   cart.stars = n; hap(); list(); cartSheet();
 }
 function sheet(h){ $("sh").innerHTML = h; $("ov").className = "ov on"; }
@@ -217,7 +243,7 @@ function det(id){
 function buyNow(id){ if (!cart[id]) cart[id] = 1; list(); cartSheet(); }
 function qty(id, d){ cart[id] = (cart[id] || 0) + d; if (cart[id] <= 0) delete cart[id]; hap(); list(); cartSheet(); }
 function del(id){ delete cart[id]; hap(); list(); cartSheet(); }
-function keepNick(){ var e = $("nick"); if (e) nickVal = e.value; }
+function keepNick(){ var e = $("nick"); if (e) { nickVal = e.value.slice(0, 60); save(); } }
 function cartSheet(){
   keepNick();
   var ids = Object.keys(cart);
@@ -225,7 +251,9 @@ function cartSheet(){
   sheet('<h2>Корзина</h2>' + ids.map(function(id){
     var i = get(id), n = cart[id], ctl = (i.u || i.custom) ? "" : '<div class="q"><button onclick="qty(\'' + id + '\',-1)">' + ic("minus", 16) + '</button><b>' + n + '</b><button onclick="qty(\'' + id + '\',1)">' + ic("plus", 16) + "</button></div>";
     return '<div class="line"><div class="inf" style="flex:1"><div class="nm">' + i.n + (i.custom ? " × " + n : "") + '</div><div class="ds">' + money(i.p * n) + "</div></div>" + ctl + '<button class="x" onclick="del(\'' + id + '\')">' + ic("x", 16) + "</button></div>";
-  }).join("") + '<input id="nick" oninput="keepNick()" value="' + nickVal.replace(/"/g, "") + '" placeholder="Ник/ID в игре или @username для звёзд" autocomplete="off"><div class="row"><span>Итого</span><b>' + money(total()) + '</b></div><button class="big" onclick="send()">' + ic("send", 18) + 'Оформить заказ</button><button class="sec" onclick="clearCart()">Очистить корзину</button><button class="sec" onclick="closeS()">Продолжить покупки</button>');
+  }).join("") + '<input id="nick" maxlength="60" oninput="keepNick()" value="' + esc(nickVal) + '" placeholder="Ник/ID в игре или @username для звёзд" autocomplete="off">' +
+    (disc ? '<div class="row dc"><span>Скидка дня −' + disc + '%</span><b>−' + money(sub() - total()) + '</b></div>' : "") +
+    '<div class="row"><span>Итого</span><b>' + money(total()) + '</b></div><button class="big" onclick="send()">' + ic("send", 18) + 'Оформить заказ</button><button class="sec" onclick="clearCart()">Очистить корзину</button><button class="sec" onclick="closeS()">Продолжить покупки</button>');
 }
 function clearCart(){ cart = {}; list(); closeS(); }
 function send(){
@@ -233,31 +261,60 @@ function send(){
   var ids = Object.keys(cart); if (!ids.length) return;
   var lines = ids.map(function(id){ var i = get(id), n = cart[id]; return "• " + i.n + (n > 1 || i.custom ? " ×" + n : "") + " — " + money(i.p * n); });
   var user = ""; try { var u = tg.initDataUnsafe.user; if (u && u.username) user = " (@" + u.username + ")"; } catch(e){}
-  lastText = "Здравствуйте! Хочу купить:\n" + lines.join("\n") + "\nИтого: " + money(total()) + (nickVal ? "\nНик/ID: " + nickVal : "") + user;
+  lastText = "Здравствуйте! Хочу купить:\n" + lines.join("\n") + (disc ? "\nСкидка дня: −" + disc + "%" : "") + "\nИтого: " + money(total()) + (nickVal ? "\nНик/ID: " + nickVal : "") + user;
   lastUrl = "https://t.me/" + SELLER + "?text=" + encodeURIComponent(lastText);
-  var order = JSON.stringify({cat:"Корзина", item:lines.join("; ") + (nickVal ? " | ник/ID: " + nickVal : ""), price:Math.round(total() * 100) / 100});
+  var order = JSON.stringify({cat:"Корзина", item:lines.join("; ") + (nickVal ? " | ник/ID: " + nickVal : ""), price:total()});
   hap(); cart = {}; list();
   if (USE_BOT) { try { if (tg && tg.initData && tg.initDataUnsafe && !tg.initDataUnsafe.query_id && tg.sendData) { tg.sendData(order); return; } } catch(e){} }
-  done();
+  done(); boom();
   go(lastUrl);
 }
 function done(){
-  sheet('<div class="ok">' + ic("check", 30) + '</div><h2 style="text-align:center">Заказ сформирован</h2><div class="note" style="text-align:center">Откройте чат с продавцом и отправьте сообщение</div><div class="ord">' + lastText.replace(/</g, "&lt;") + '</div><button class="big" onclick="go(lastUrl)">' + ic("send", 18) + 'Открыть чат с продавцом</button><div class="two"><button class="big alt" id="cp" onclick="copyOrder()">' + ic("copy", 18) + 'Скопировать заказ</button></div><div class="note" style="margin-top:10px">Если текст не появился в чате, нажмите «Скопировать заказ» и вставьте его продавцу.</div><button class="sec" onclick="closeS()">Закрыть</button>');
+  sheet('<div class="ok">' + ic("check", 30) + '</div><h2 style="text-align:center">Заказ сформирован</h2><div class="note" style="text-align:center">Откройте чат с продавцом и отправьте сообщение</div><div class="ord">' + esc(lastText) + '</div><button class="big" onclick="go(lastUrl)">' + ic("send", 18) + 'Открыть чат с продавцом</button><div class="two"><button class="big alt" id="cp" onclick="copyOrder()">' + ic("copy", 18) + 'Скопировать заказ</button></div><div class="note" style="margin-top:10px">Если текст не появился в чате, нажмите «Скопировать заказ» и вставьте его продавцу.</div><button class="sec" onclick="closeS()">Закрыть</button>');
 }
 function copyOrder(){
   function ok(){ var b = $("cp"); if (b) b.innerHTML = ic("check", 18) + "Скопировано"; }
-  try { navigator.clipboard.writeText(lastText).then(ok, fb); } catch(e){ fb(); }
   function fb(){ try { var t = document.createElement("textarea"); t.value = lastText; document.body.appendChild(t); t.select(); document.execCommand("copy"); document.body.removeChild(t); ok(); } catch(e){} }
+  try { navigator.clipboard.writeText(lastText).then(ok, fb); } catch(e){ fb(); }
 }
 function go(url){
   try { if (tg && tg.openTelegramLink) { tg.openTelegramLink(url); return; } } catch(e){}
   window.open(url, "_blank");
 }
+/* конфетти */
+function boom(){
+  var em = ["🎉","✨","🎁","⭐","🔥"];
+  for (var i = 0; i < 28; i++) {
+    var d = document.createElement("div");
+    d.className = "cf"; d.textContent = em[i % em.length];
+    d.style.left = Math.random() * 96 + "vw"; d.style.animationDelay = Math.random() * .6 + "s";
+    document.body.appendChild(d);
+    setTimeout((function(x){ return function(){ if (x.parentNode) x.parentNode.removeChild(x); }; })(d), 3200);
+  }
+}
+/* бонус дня */
+function bonus(){
+  hap();
+  if (disc) { sheet('<div class="ok">' + ic("gift", 30) + '</div><h2 style="text-align:center">Бонус уже получен</h2><div class="wheel">−' + disc + '%</div><div class="note" style="text-align:center">Скидка действует на весь заказ сегодня. Новый бонус будет завтра.</div><button class="big" onclick="closeS()">К покупкам</button>'); return; }
+  sheet('<h2 style="text-align:center">Бонус дня</h2><div class="note" style="text-align:center">Крути и получи скидку на сегодняшний заказ</div><div class="wheel" id="wh">?</div><button class="big" id="sp2" onclick="spin()">' + ic("gift", 18) + 'Крутить</button><button class="sec" onclick="closeS()">Закрыть</button>');
+}
+function spin(){
+  if (spinning) return;
+  spinning = true;
+  var b = $("sp2"); if (b) b.disabled = true;
+  var opts = [3,3,5,5,7,10,15], t = setInterval(function(){ var w = $("wh"); if (w) w.textContent = "−" + opts[Math.floor(Math.random() * opts.length)] + "%"; hap(); }, 90);
+  setTimeout(function(){
+    clearInterval(t); spinning = false;
+    disc = opts[Math.floor(Math.random() * opts.length)];
+    try { localStorage.setItem("gs_disc", JSON.stringify({d:today(), p:disc})); } catch(e){}
+    list(); boom(); bonus();
+  }, 1400);
+}
 document.querySelectorAll("[data-ic]").forEach(function(e){ e.innerHTML = ic(e.getAttribute("data-ic"), Number(e.getAttribute("data-s")) || 22); });
 $("q").oninput = list;
 $("ov").onclick = function(e){ if (e.target === $("ov")) closeS(); };
 $("contact").onclick = function(e){ e.preventDefault(); go("https://t.me/" + SELLER); };
-tabs(); list();
+load(); tabs(); list();
 setTimeout(function(){ var s = $("splash"); s.style.opacity = 0; setTimeout(function(){ s.style.display = "none"; }, 400); }, 1300);
 </script>
 </body>
